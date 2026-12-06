@@ -26,7 +26,7 @@
 # Reverse-proxy all /api/* requests to Render under a single Netlify domain (avoids CORS & hides backend URL)
 [[redirects]]
   from = "/api/*"
-  to = "https://easyfirms-api.onrender.com/api/:splat"
+  to = "https://easyfirms-api-odhb.onrender.com/api/:splat"
   status = 200
   force = true
 
