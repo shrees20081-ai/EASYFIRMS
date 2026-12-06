@@ -1,0 +1,193 @@
+[build]
+  command = "npm install --legacy-peer-deps && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Security headers for static frontend hosted on Netlify
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+# Reverse-proxy all /api/* requests to Render under a single Netlify domain (avoids CORS & hides backend URL)
+[[redirects]]
+  from = "/api/*"
+  to = "https://easyfirms-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Pre-rendered SEO routes emitted into dist/seo-pages/
+[[redirects]]
+  from = "/ca-practice-management-software"
+  to = "/seo-pages/ca-practice-management-software.html"
+  status = 200
+
+[[redirects]]
+  from = "/gst-compliance-software"
+  to = "/seo-pages/gst-compliance-software.html"
+  status = 200
+
+[[redirects]]
+  from = "/tax-audit-task-management"
+  to = "/seo-pages/tax-audit-task-management.html"
+  status = 200
+
+[[redirects]]
+  from = "/ca-firm-billing-software"
+  to = "/seo-pages/ca-firm-billing-software.html"
+  status = 200
+
+[[redirects]]
+  from = "/tds-return-filing-software"
+  to = "/seo-pages/tds-return-filing-software.html"
+  status = 200
+
+[[redirects]]
+  from = "/mca-roc-compliance-software"
+  to = "/seo-pages/mca-roc-compliance-software.html"
+  status = 200
+
+[[redirects]]
+  from = "/dsc-client-vault-software"
+  to = "/seo-pages/dsc-client-vault-software.html"
+  status = 200
+
+[[redirects]]
+  from = "/cloud-accounting-for-ca-firms"
+  to = "/seo-pages/cloud-accounting-for-ca-firms.html"
+  status = 200
+
+[[redirects]]
+  from = "/pms"
+  to = "/seo-pages/pms.html"
+  status = 200
+
+[[redirects]]
+  from = "/pricing"
+  to = "/seo-pages/pricing.html"
+  status = 200
+
+[[redirects]]
+  from = "/tools/gst-calculators"
+  to = "/seo-pages/tools__gst-calculators.html"
+  status = 200
+
+[[redirects]]
+  from = "/tools/gst-due-date-calendar"
+  to = "/seo-pages/tools__gst-due-date-calendar.html"
+  status = 200
+
+[[redirects]]
+  from = "/tools/income-tax-due-date-calendar"
+  to = "/seo-pages/tools__income-tax-due-date-calendar.html"
+  status = 200
+
+[[redirects]]
+  from = "/tools/tds-due-date-calendar"
+  to = "/seo-pages/tools__tds-due-date-calendar.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare/easyfirms-vs-excel"
+  to = "/seo-pages/compare__easyfirms-vs-excel.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare/flat-pricing-vs-per-user-ca-software"
+  to = "/seo-pages/compare__flat-pricing-vs-per-user-ca-software.html"
+  status = 200
+
+[[redirects]]
+  from = "/ca-software-mumbai"
+  to = "/seo-pages/ca-software-mumbai.html"
+  status = 200
+
+[[redirects]]
+  from = "/ca-software-delhi"
+  to = "/seo-pages/ca-software-delhi.html"
+  status = 200
+
+[[redirects]]
+  from = "/ca-software-bengaluru"
+  to = "/seo-pages/ca-software-bengaluru.html"
+  status = 200
+
+[[redirects]]
+  from = "/ca-software-ahmedabad"
+  to = "/seo-pages/ca-software-ahmedabad.html"
+  status = 200
+
+[[redirects]]
+  from = "/tools"
+  to = "/seo-pages/tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/books"
+  to = "/seo-pages/books.html"
+  status = 200
+
+[[redirects]]
+  from = "/websites"
+  to = "/seo-pages/websites.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/seo-pages/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq"
+  to = "/seo-pages/faq.html"
+  status = 200
+
+[[redirects]]
+  from = "/support"
+  to = "/seo-pages/support.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/seo-pages/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/seo-pages/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/seo-pages/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/refund-policy"
+  to = "/seo-pages/refund-policy.html"
+  status = 200
+
+[[redirects]]
+  from = "/refund_policy"
+  to = "/seo-pages/refund-policy.html"
+  status = 200
+
+# SPA fallback for authenticated routes (/login, /register, /pms/*, /account/*)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
